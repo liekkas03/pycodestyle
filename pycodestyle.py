@@ -2134,7 +2134,12 @@ class Checker:
             self.multiline = False
 
     def check_all(self, expected=None, line_offset=0):
-        """Run all checks on the input file."""
+        """Run all checks and return the report's result.
+
+        The built-in reports return the number of errors and warnings
+        for this file.  A custom report can override get_file_results()
+        to return a different value.
+        """
         self.report.init_file(self.filename, self.lines, expected, line_offset)
         self.total_lines = len(self.lines)
         if self._ast_checks:

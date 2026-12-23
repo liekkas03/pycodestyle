@@ -35,6 +35,23 @@ There's also a shortcut for checking a single file::
   print("Found %s errors (and warnings)" % file_errors)
 
 
+To check a string, such as an unsaved editor buffer, pass the source lines
+to :class:`Checker`.  Keep the line endings so the checker can tell whether
+the last line ends with a newline.
+
+.. doctest::
+
+  >>> import pycodestyle
+  >>> source = "x=1\n"
+  >>> checker = pycodestyle.Checker(lines=source.splitlines(keepends=True))
+  >>> checker.check_all()
+  stdin:1:2: E225 missing whitespace around operator
+  1
+
+The default report prints the diagnostic and :meth:`Checker.check_all`
+returns the number of errors and warnings found in this input.
+
+
 Configuring tests
 -----------------
 
